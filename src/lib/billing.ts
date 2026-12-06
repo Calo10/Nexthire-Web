@@ -1,11 +1,21 @@
 import type { ApiError } from './api';
 
-/** Formats a server-computed amount in minor units for display. No arithmetic beyond unit scaling. */
+/**
+ * Formats a server-computed amount in minor units for display. No arithmetic beyond unit scaling.
+ * USD is always "$79" / "$1,908" (English grouping, "$" prefix, in every UI language); cents are shown only when the amount has them
+ * (for example a prorated "$12.34"), so whole prices never carry ".00" and no amount is rounded.
+ */
 export function formatMoney(minor: number | null | undefined, currency: string | null | undefined, locale: string): string {
   if (minor === null || minor === undefined || !currency) return '—';
-  const fmt = new Intl.NumberFormat(locale, { style: 'currency', currency: currency.toUpperCase() });
-  const digits = fmt.resolvedOptions().maximumFractionDigits ?? 2;
-  return fmt.format(minor / Math.pow(10, digits));
+  const code = currency.toUpperCase();
+  const digits = new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).resolvedOptions().maximumFractionDigits ?? 2;
+  const amount = minor / Math.pow(10, digits);
+  const fraction = Number.isInteger(amount) ? 0 : digits;
+  if (code === 'USD') {
+    const n = new Intl.NumberFormat('en-US', { minimumFractionDigits: fraction, maximumFractionDigits: fraction }).format(Math.abs(amount));
+    return `${amount < 0 ? '-' : ''}$${n}`;
+  }
+  return new Intl.NumberFormat(locale, { style: 'currency', currency: code, minimumFractionDigits: fraction, maximumFractionDigits: fraction }).format(amount);
 }
 
 export function formatNumber(value: number | null | undefined, locale: string, compact = false): string {

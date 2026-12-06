@@ -41,9 +41,13 @@ describe('usageLevel', () => {
 
 describe('formatMoney', () => {
   it('only formats server amounts in minor units', () => {
-    expect(formatMoney(14900, 'USD', 'en-US')).toBe('$149.00');
-    expect(formatMoney(766800, 'usd', 'en-US')).toBe('$7,668.00');
-    expect(formatMoney(150000, 'USD', 'en-US')).toBe('$1,500.00');
+    expect(formatMoney(14900, 'USD', 'en-US')).toBe('$149');
+    expect(formatMoney(766800, 'usd', 'en-US')).toBe('$7,668');
+    expect(formatMoney(150000, 'USD', 'en-US')).toBe('$1,500');
+    expect(formatMoney(7900, 'USD', 'es')).toBe('$79');
+    expect(formatMoney(190800, 'USD', 'es-ES')).toBe('$1,908');
+    expect(formatMoney(1234, 'USD', 'es')).toBe('$12.34');
+    expect(formatMoney(-500, 'USD', 'en-US')).toBe('-$5');
     expect(formatMoney(null, 'USD', 'en-US')).toBe('—');
     expect(formatMoney(100, null, 'en-US')).toBe('—');
   });
