@@ -5118,5 +5118,521 @@
         }
       }
     }
+  },
+  "billing": {
+    "tab": "Subscription & Billing",
+    "title": "Subscription & Billing",
+    "description": "Your plan, usage, AI credits, add-ons and invoices.",
+    "sections": {
+      "overview": "Overview",
+      "plans": "Plans & Subscription",
+      "usage": "Usage & Limits",
+      "aiCredits": "AI Credits",
+      "addons": "Add-ons",
+      "invoices": "Invoices & Payments"
+    },
+    "enforcement": {
+      "Disabled": "Plan limits are not enforced in this environment. Usage figures are informational.",
+      "ObserveOnly": "Plan limits are being monitored but not enforced yet. Nothing is blocked when a limit is reached."
+    },
+    "permission": {
+      "readOnly": "You can view billing information. Only organization billing administrators (owners and admins) can change the plan, buy credits or see invoices.",
+      "unavailable": "We couldn't verify your billing permissions right now, so changes are disabled. Try again in a few minutes."
+    },
+    "common": {
+      "loading": "Loading…",
+      "redirecting": "Redirecting…",
+      "processing": "Processing…",
+      "reference": "Reference"
+    },
+    "interval": {
+      "month": "Monthly",
+      "year": "Annual",
+      "one_time": "One-time",
+      "short_month": "mo",
+      "short_year": "yr",
+      "short_one_time": "one-time"
+    },
+    "state": {
+      "active": "Active",
+      "trialing": "Trial",
+      "past_due": "Past due",
+      "grace": "Grace period",
+      "suspended": "Suspended",
+      "canceling": "Cancels at period end",
+      "canceled": "Canceled",
+      "expired": "Expired",
+      "awaiting_payment": "Awaiting payment",
+      "none": "No subscription"
+    },
+    "stateHelp": {
+      "past_due": "The last payment failed. Update your payment method to avoid restrictions. Your data is kept.",
+      "grace": "The last payment failed. Your plan stays fully active during the grace period; update your payment method before it ends.",
+      "suspended": "Your subscription is suspended. Your data is kept and can be read, but new paid resources are blocked. Contact support."
+    },
+    "payment": {
+      "current": "Up to date",
+      "overdue": "Overdue",
+      "pending": "Pending confirmation",
+      "suspended": "Suspended",
+      "none": "—"
+    },
+    "overview": {
+      "subscription": "Subscription",
+      "noSubscription": "Your organization doesn't have a NextHire subscription yet. Choose a plan to get started.",
+      "contracted": "Contracted",
+      "frequency": "Billing frequency",
+      "recurringAmount": "Recurring amount",
+      "discounts": "Discounts",
+      "discountActive": "{{amount}} off per period",
+      "noDiscounts": "None",
+      "nextBilling": "Next billing date",
+      "endsOn": "Access ends on",
+      "trialEnds": "Trial ends",
+      "contractEnds": "Contract ends",
+      "paymentStatus": "Payment status",
+      "graceEnds": "Grace period ends",
+      "billingContact": "Billing contact",
+      "billingContactPortal": "Managed in the billing portal",
+      "scheduledChange": "Scheduled change to {{plan}} {{interval}} on {{date}}. Your current plan stays active until then.",
+      "managedHelp": "This subscription is managed under a contract. To change it, contact your account manager.",
+      "capacitySummary": "Capacity",
+      "monthlySummary": "This month's usage",
+      "aiRemaining": "AI tokens remaining",
+      "limitsAfterPlan": "Usage limits apply once your organization has a plan."
+    },
+    "actions": {
+      "viewPlans": "View plans",
+      "choosePlan": "Choose a plan",
+      "changePlan": "Change plan",
+      "subscribe": "Subscribe",
+      "upgrade": "Upgrade",
+      "downgrade": "Downgrade",
+      "buyCredits": "Buy AI credits",
+      "buy": "Buy",
+      "managePayment": "Manage payment methods",
+      "viewInvoices": "View invoices",
+      "viewUsage": "View all usage",
+      "cancelScheduledChange": "Cancel scheduled change",
+      "cancelSubscription": "Cancel subscription",
+      "reactivate": "Keep my subscription",
+      "askAdmin": "Ask an organization billing administrator to make this change.",
+      "contactSupport": "Contact support to resolve this.",
+      "signInAgain": "Sign in again",
+      "retry": "Try again",
+      "refreshStatus": "Check again"
+    },
+    "confirm": {
+      "cancel": {
+        "title": "Cancel subscription?",
+        "description": "Your plan stays active until {{date}}. After that, paid features stop. No data is deleted.",
+        "confirm": "Cancel at period end"
+      },
+      "reactivate": {
+        "title": "Keep your subscription?",
+        "description": "The scheduled cancellation will be removed and the subscription renews normally.",
+        "confirm": "Keep subscription"
+      },
+      "cancelPending": {
+        "title": "Cancel the scheduled change?",
+        "description": "You'll stay on your current plan and billing frequency.",
+        "confirm": "Cancel change"
+      }
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Prices come from the live NextHire catalog. Taxes may apply at checkout.",
+      "frequency": "Billing frequency",
+      "current": "Current plan",
+      "notAvailableInterval": "Not available with this billing frequency.",
+      "trial_one": "{{count}}-day free trial",
+      "trial_other": "{{count}}-day free trial",
+      "enterprise": "Enterprise",
+      "enterpriseDescription": "Custom capacity, negotiated terms and dedicated support.",
+      "contactSales": "Contact sales",
+      "compare": "Compare plans",
+      "feature": "Feature",
+      "included": "Included",
+      "comingSoon": "Coming soon",
+      "empty": "No plans are available right now.",
+      "changeBlocked": "Plan changes are available once the subscription is active and any outstanding balance is paid.",
+      "result": {
+        "applied": "Your plan was changed.",
+        "pending_payment": "The upgrade is waiting for payment. Your current plan stays active until the invoice is paid.",
+        "scheduled": "The change is scheduled for {{date}}. Your current plan stays active until then."
+      }
+    },
+    "preview": {
+      "title": "Change to {{plan}}",
+      "current": "Current",
+      "new": "New",
+      "dueNow": "Amount due now",
+      "effective": "Effective",
+      "atPeriodEnd": "At the end of the current period ({{date}})",
+      "afterPayment": "Immediately, once the payment is confirmed",
+      "nextCharge": "Next recurring charge",
+      "proration": "Proration",
+      "reduced": "These features are reduced or removed on the new plan:",
+      "overCapacity": "You are above the new plan's limits for:",
+      "noDataDeleted": "No data is deleted. Creating new items is blocked until you are within the limit.",
+      "confirm": "Confirm change"
+    },
+    "usage": {
+      "capacityTitle": "Capacity",
+      "capacityDescription": "Resources that count toward your plan at any time.",
+      "consumptionTitle": "Monthly allowances",
+      "consumptionDescription": "Period started {{start}}. Allowances renew on {{renew}}.",
+      "thresholdsHelp": "Alerts at {{thresholds}}% of each allowance.",
+      "metric": "Metric",
+      "used": "Used",
+      "reserved": "Reserved",
+      "limit": "Limit",
+      "remaining": "Remaining",
+      "status": "Status",
+      "unlimited": "Unlimited",
+      "notMeasured": "Not measured yet",
+      "notInPlan": "Not part of your plan or not metered",
+      "notIncluded": "Not included",
+      "overCapacity": "Over capacity",
+      "usingCredits": "Using purchased credits",
+      "noCapacity": "No capacity limits apply to your plan.",
+      "noConsumption": "No monthly allowances apply to your plan.",
+      "level": {
+        "ok": "OK",
+        "warning": "Above 70%",
+        "critical": "Above 90%",
+        "exhausted": "Limit reached",
+        "unknown": "—"
+      }
+    },
+    "ai": {
+      "title": "AI tokens",
+      "sharedPool": "One shared pool for your whole organization. There is no limit on the number of AI agents.",
+      "included": "Included this period",
+      "consumed": "Consumed",
+      "remainingIncluded": "Remaining (included)",
+      "renews": "Renews on",
+      "purchasedBalance": "Purchased credits",
+      "reserved": "Reserved (in progress)",
+      "nextExpiry": "Next expiration",
+      "notIncluded": "AI tokens are not included in your plan.",
+      "boostTitle": "AI Boost packages",
+      "boostDescription": "Extra tokens added to your organization's pool, used after the included tokens.",
+      "tokens": "{{amount}} tokens",
+      "validity_one": "Valid for {{count}} month after purchase",
+      "validity_other": "Valid for {{count}} months after purchase",
+      "noExpiry": "Does not expire",
+      "terms": "One-time purchase. Credits are added only after the payment is confirmed. Unused credits expire at the end of their validity and are non-refundable.",
+      "requiresSubscription": "An active subscription with AI is required to buy credits.",
+      "noPackages": "No AI Boost packages are available right now.",
+      "byAgent": "Usage by agent and operation",
+      "byAgentDescription": "Tokens used since {{date}}.",
+      "breakdownUnavailable": "The breakdown is temporarily unavailable.",
+      "noUsage": "No AI usage recorded this period.",
+      "agent": "Agent",
+      "operation": "Operation",
+      "calls": "Requests",
+      "tokensUsed": "Tokens",
+      "noAgent": "Not tied to an agent",
+      "history": "Purchases and grants",
+      "noHistory": "No AI credits have been purchased yet.",
+      "granted": "Date",
+      "source": "Source",
+      "amount": "Tokens",
+      "remaining": "Remaining",
+      "expires": "Expires",
+      "expiringHelp_one": "{{count}} credit grant has an expiration date.",
+      "expiringHelp_other": "{{count}} credit grants have an expiration date.",
+      "sources": {
+        "addon_purchase": "AI Boost purchase",
+        "purchase": "AI Boost purchase",
+        "addon": "AI Boost purchase",
+        "manual": "Granted by support",
+        "promotion": "Promotion",
+        "compensation": "Compensation"
+      },
+      "grantStatus": {
+        "active": "Active",
+        "expired": "Expired",
+        "depleted": "Used up",
+        "revoked": "Revoked"
+      },
+      "supportRequiredTitle": "AI is temporarily paused for your organization",
+      "supportRequired": "You still have AI tokens or credits, but an account limit is preventing their use. This is not something more credits will fix. Please contact support."
+    },
+    "addons": {
+      "title": "Add-ons",
+      "description": "Recurring extras billed with your subscription.",
+      "empty": "No add-ons are available for your plan right now.",
+      "active_one": "{{count}} active",
+      "active_other": "{{count}} active",
+      "perUnit": "per unit",
+      "add": "Add",
+      "changeQuantity": "Change quantity",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "change": "Quantity",
+      "confirm": "Confirm",
+      "effective": {
+        "immediately_after_payment": "Immediately, once the payment is confirmed",
+        "immediately": "Immediately (credit on the next invoice)",
+        "unchanged": "No change"
+      },
+      "result": {
+        "applied": "The add-on was updated.",
+        "pending_payment": "The add-on is waiting for payment and is applied once the invoice is paid.",
+        "unchanged": "Nothing changed."
+      }
+    },
+    "invoices": {
+      "title": "Invoices",
+      "description": "Invoices issued for NextHire. Unpaid invoices show their outstanding balance.",
+      "filter": "Filter by status",
+      "allStatuses": "All statuses",
+      "empty": "No invoices yet.",
+      "number": "Invoice",
+      "date": "Date",
+      "period": "Period",
+      "amount": "Amount",
+      "paid": "Paid",
+      "outstanding": "Outstanding",
+      "view": "View",
+      "pay": "Pay",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{pages}} · {{total}} invoices",
+      "truncated": "Showing the 100 most recent invoices.",
+      "status": {
+        "paid": "Paid",
+        "open": "Open",
+        "void": "Void",
+        "uncollectible": "Uncollectible",
+        "draft": "Draft"
+      }
+    },
+    "enterprise": {
+      "title": "Your agreement",
+      "description": "Contracted terms for your organization. Changes are made by your account manager.",
+      "agreement": "Agreement",
+      "contract": "Contract term",
+      "currentTotal": "Current price",
+      "standardPrice": "Standard price",
+      "promoStatus": {
+        "active": "Promotion active",
+        "scheduled": "Promotion scheduled",
+        "ended": "Promotion ended",
+        "pending_activation": "Starts on activation"
+      },
+      "promoPermanent": "Discounted price {{amount}} for the whole agreement.",
+      "promoUntil_one": "Promotional price {{amount}} until {{date}} ({{count}} cycle left), then {{after}}.",
+      "promoUntil_other": "Promotional price {{amount}} until {{date}} ({{count}} cycles left), then {{after}}.",
+      "lineItems": "Line items",
+      "item": "Item",
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "amount": "Amount",
+      "upcoming": "Upcoming price changes",
+      "transition": {
+        "discount_starts": "Promotion starts",
+        "discount_ends": "Promotion ends",
+        "price_change": "Scheduled price change"
+      },
+      "negotiated": "Negotiated entitlements",
+      "contactManager": "To change your agreement, contact your account manager."
+    },
+    "return": {
+      "continue": "Continue",
+      "subscription": {
+        "confirmed": {
+          "title": "Your subscription is active"
+        },
+        "checking": {
+          "title": "Confirming your subscription…"
+        },
+        "pending": {
+          "title": "Payment is still processing"
+        }
+      },
+      "addon": {
+        "confirmed": {
+          "title": "Your AI credits were added"
+        },
+        "checking": {
+          "title": "Confirming your purchase…"
+        },
+        "pending": {
+          "title": "Payment is still processing"
+        }
+      },
+      "portal": {
+        "returned": {
+          "title": "Billing details updated"
+        }
+      },
+      "generic": {
+        "checking": {
+          "title": "Confirming…",
+          "description": "We're waiting for the payment provider to confirm. This usually takes a few seconds."
+        },
+        "confirmed": {
+          "title": "All set",
+          "description": "The payment was confirmed and your account is up to date."
+        },
+        "pending": {
+          "title": "Still processing",
+          "description": "The payment hasn't been confirmed yet. Nothing is activated until it is. You can check again in a moment — you won't be charged twice."
+        },
+        "canceled": {
+          "title": "Checkout canceled",
+          "description": "No payment was made and nothing changed."
+        },
+        "failed": {
+          "title": "Payment not completed",
+          "description": "The payment could not be completed. No changes were made. You can try again."
+        },
+        "returned": {
+          "title": "Welcome back",
+          "description": "Changes made in the billing portal may take a few seconds to appear."
+        }
+      }
+    },
+    "errors": {
+      "BILLING_SUBSCRIPTION_REQUIRED": {
+        "title": "A subscription is required",
+        "description": "Your organization needs an active NextHire plan to use this."
+      },
+      "BILLING_SUBSCRIPTION_INACTIVE": {
+        "title": "Subscription inactive",
+        "description": "Your subscription isn't active. Your data is kept; settle the balance or choose a plan to continue."
+      },
+      "BILLING_SUBSCRIPTION_SUSPENDED": {
+        "title": "Subscription suspended",
+        "description": "Your subscription is suspended. Your data is kept and can be read."
+      },
+      "BILLING_FEATURE_NOT_INCLUDED": {
+        "title": "Not included in your plan",
+        "description": "This feature is available on a higher plan."
+      },
+      "BILLING_FEATURE_UNAVAILABLE": {
+        "title": "Feature unavailable",
+        "description": "This feature isn't available for your organization yet."
+      },
+      "BILLING_CAPACITY_EXCEEDED": {
+        "title": "Plan limit reached",
+        "description": "You've reached your plan's limit. Free up capacity or upgrade."
+      },
+      "BILLING_USAGE_LIMIT_EXCEEDED": {
+        "title": "Monthly allowance used up",
+        "description": "This month's allowance is used up. It renews at the start of the next period."
+      },
+      "BILLING_AI_TOKENS_EXHAUSTED": {
+        "title": "AI tokens used up",
+        "description": "Your organization's AI tokens are used up. Buy an AI Boost or wait for the monthly renewal."
+      },
+      "BILLING_SERVICE_UNAVAILABLE": {
+        "title": "Billing temporarily unavailable",
+        "description": "This is a temporary problem, not a restriction on your plan. Try again in a few minutes."
+      },
+      "BILLING_ADMIN_REQUIRED": {
+        "title": "Billing administrator required",
+        "description": "Only organization owners and admins can manage billing."
+      },
+      "BILLING_REAUTH_REQUIRED": {
+        "title": "Please sign in again",
+        "description": "Your billing session expired or belongs to another organization."
+      },
+      "BILLING_NOT_FOUND": {
+        "title": "Not found",
+        "description": "The requested billing information doesn't exist."
+      },
+      "BILLING_CONFLICT": {
+        "title": "This can't be done right now",
+        "description": "The operation isn't possible in the subscription's current state."
+      },
+      "BILLING_INVALID_REQUEST": {
+        "title": "Invalid request",
+        "description": "Please check your selection and try again."
+      },
+      "NETWORK": {
+        "title": "Connection problem",
+        "description": "We couldn't reach the server. Check your connection and try again."
+      },
+      "UNKNOWN": {
+        "title": "Something went wrong",
+        "description": "Please try again. If the problem persists, contact support."
+      }
+    },
+    "reasons": {
+      "same_plan": "Your organization is already on this plan.",
+      "subscription_exists": "Your organization already has a subscription. Use Change plan instead.",
+      "managed_subscription": "This subscription is managed under a contract. Contact your account manager.",
+      "subscription_not_active": "This isn't possible until the subscription is active and any outstanding balance is paid.",
+      "subscription_syncing": "Your subscription is still being set up. Try again in a minute.",
+      "no_pending_change": "There is no scheduled change.",
+      "pending_plan_change": "Cancel the scheduled plan change before changing add-ons.",
+      "addon_interval_not_supported": "Not available with your billing frequency.",
+      "price_not_synced": "This price isn't available yet. Try again later.",
+      "price_not_available": "This option isn't available right now.",
+      "portal_not_configured": "The billing portal isn't available yet. Contact support.",
+      "redirect_origin_not_allowed": "Billing isn't configured for this address. Contact support.",
+      "feature_not_included": "Your plan doesn't include this.",
+      "subscription_required": "An active subscription is required.",
+      "no_agreement": "There is no negotiated agreement.",
+      "idempotency_key_required": "Please try again.",
+      "nexa_session_missing": "Your billing session expired. Sign in again.",
+      "nexa_session_expired": "Your billing session expired. Sign in again.",
+      "organization_mismatch": "Your session belongs to another organization. Sign in again."
+    },
+    "features": {
+      "users_recruiter_max": "Recruiter & admin seats",
+      "users_hiring_manager_max": "Hiring manager seats",
+      "jobs_active_max": "Active jobs",
+      "candidates_total_max": "Candidates",
+      "sourcing_campaigns_active_max": "Active sourcing campaigns",
+      "messaging_email_templates_max": "Email templates",
+      "automation_workflows_active_max": "Published workflows",
+      "ai_tokens_monthly": "AI tokens",
+      "messaging_email_monthly": "Emails",
+      "messaging_whatsapp_monthly": "WhatsApp messages",
+      "automation_executions_monthly": "Workflow executions",
+      "ai_enabled": "AI features",
+      "ai_agents_enabled": "AI agents",
+      "ai_agents_unlimited": "Unlimited AI agents",
+      "ai_agents_analytics_enabled": "AI agent analytics",
+      "ai_agents_follow_up_enabled": "AI follow-up agent",
+      "ai_candidate_scoring_enabled": "AI candidate scoring",
+      "ai_candidate_summary_enabled": "AI candidate summaries",
+      "automation_enabled": "Automation",
+      "automation_advanced_builder_enabled": "Advanced workflow builder",
+      "automation_candidate_communication_enabled": "Automated candidate communication",
+      "automation_conditional_enabled": "Conditional workflows",
+      "automation_stage_based_enabled": "Stage-based automation",
+      "automation_task_creation_enabled": "Automatic task creation",
+      "candidates_export_enabled": "Candidate export",
+      "candidates_management_enabled": "Candidate management",
+      "candidates_notes_history_enabled": "Notes & history",
+      "candidates_resume_import_enabled": "Resume import",
+      "jobs_management_enabled": "Job management",
+      "jobs_screening_questions_enabled": "Screening questions",
+      "messaging_automated_followups_enabled": "Automated follow-ups",
+      "pipelines_kanban_enabled": "Kanban pipelines",
+      "sourcing_dashboard_enabled": "Sourcing dashboard",
+      "sourcing_manual_enabled": "Manual sourcing",
+      "sourcing_meta_integration_enabled": "Meta (Facebook/Instagram) integration",
+      "sourcing_whatsapp_enabled": "WhatsApp sourcing",
+      "tasks_enabled": "Tasks",
+      "analytics_custom_dashboards_max": "Custom dashboards",
+      "fields_custom_max": "Custom fields",
+      "forms_application_max": "Application forms",
+      "messaging_whatsapp_numbers_max": "WhatsApp numbers",
+      "messaging_whatsapp_templates_max": "WhatsApp templates",
+      "org_departments_max": "Departments",
+      "org_locations_max": "Locations",
+      "pipelines_custom_max": "Custom pipelines",
+      "sourcing_landing_pages_max": "Landing pages",
+      "storage_bytes_max": "Storage",
+      "support_onboarding_hours": "Onboarding hours",
+      "talent_pools_max": "Talent pools"
+    }
   }
 }
