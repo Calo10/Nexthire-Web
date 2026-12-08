@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import MainLayout from './layouts/MainLayout';
@@ -39,6 +39,14 @@ import OrganizationSetupPage from './pages/onboarding/OrganizationSetupPage';
 import SettingsPage from './pages/settings/SettingsPage';
 import ProfileSettingsPage from './pages/settings/ProfileSettingsPage';
 import SecuritySettingsPage from './pages/settings/SecuritySettingsPage';
+import BillingLayout from './pages/settings/billing/BillingLayout';
+import BillingOverviewPage from './pages/settings/billing/BillingOverviewPage';
+import BillingPlansPage from './pages/settings/billing/BillingPlansPage';
+import BillingUsagePage from './pages/settings/billing/BillingUsagePage';
+import BillingAiCreditsPage from './pages/settings/billing/BillingAiCreditsPage';
+import BillingAddonsPage from './pages/settings/billing/BillingAddonsPage';
+import BillingInvoicesPage from './pages/settings/billing/BillingInvoicesPage';
+import BillingReturnPage from './pages/settings/billing/BillingReturnPage';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import SetPasswordPage from './pages/security/SetPasswordPage';
@@ -512,6 +520,16 @@ function App() {
             <Route index element={<ProfileSettingsPage />} />
             <Route path="profile" element={<ProfileSettingsPage />} />
             <Route path="security" element={<SecuritySettingsPage />} />
+            <Route path="billing/return" element={<BillingReturnPage />} />
+            <Route path="billing" element={<BillingLayout />}>
+              <Route index element={<Navigate to="overview" replace />} />
+              <Route path="overview" element={<BillingOverviewPage />} />
+              <Route path="plans" element={<BillingPlansPage />} />
+              <Route path="usage" element={<BillingUsagePage />} />
+              <Route path="ai-credits" element={<BillingAiCreditsPage />} />
+              <Route path="add-ons" element={<BillingAddonsPage />} />
+              <Route path="invoices" element={<BillingInvoicesPage />} />
+            </Route>
           </Route>
           
           {/* Redirect old dashboard route */}

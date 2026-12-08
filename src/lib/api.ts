@@ -302,25 +302,37 @@ class ApiClient {
     }
   }
 
-  async post<T>(endpoint: string, data?: unknown, skipUnauthorizedHandler: boolean = false): Promise<T> {
+  async post<T>(
+    endpoint: string,
+    data?: unknown,
+    skipUnauthorizedHandler: boolean = false,
+    headers?: Record<string, string>
+  ): Promise<T> {
     const isFormData = typeof FormData !== 'undefined' && data instanceof FormData;
     return this.request<T>(
       endpoint,
       {
         method: 'POST',
         body: isFormData ? (data as FormData) : data ? JSON.stringify(data) : undefined,
+        headers,
       },
       skipUnauthorizedHandler
     );
   }
 
-  async put<T>(endpoint: string, data?: unknown, skipUnauthorizedHandler: boolean = false): Promise<T> {
+  async put<T>(
+    endpoint: string,
+    data?: unknown,
+    skipUnauthorizedHandler: boolean = false,
+    headers?: Record<string, string>
+  ): Promise<T> {
     const isFormData = typeof FormData !== 'undefined' && data instanceof FormData;
     return this.request<T>(
       endpoint,
       {
         method: 'PUT',
         body: isFormData ? (data as FormData) : data ? JSON.stringify(data) : undefined,
+        headers,
       },
       skipUnauthorizedHandler
     );

@@ -40,13 +40,13 @@ export default function SettingsPage() {
   }, [searchParams, setSearchParams]);
 
   return (
-    <div className="p-8">
-      <div className="flex items-center justify-between mb-8">
-        <div>
+    <div className="p-4 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-8">
+        <div className="min-w-0">
           <h1 className="text-2xl font-semibold text-dark-text">{t('settings.title')}</h1>
           <p className="text-gray-600 mt-1">{t('settings.description')}</p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <LanguageSwitcher />
           <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-200">
             <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,7 +102,7 @@ export default function SettingsPage() {
       </button>
 
       <div className="border-b border-gray-200 mb-6">
-        <nav className="-mb-px flex space-x-8">
+        <nav className="-mb-px flex space-x-8 overflow-x-auto">
           <NavLink
             to="/app/settings/profile"
             className={({ isActive }) =>
@@ -126,6 +126,19 @@ export default function SettingsPage() {
             }
           >
             {t('settings.security.title')}
+          </NavLink>
+          <NavLink
+            to="/app/settings/billing"
+            data-testid="settings-billing-tab"
+            className={({ isActive }) =>
+              `py-4 px-1 border-b-2 font-medium text-sm ${
+                isActive
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`
+            }
+          >
+            {t('billing.tab')}
           </NavLink>
         </nav>
       </div>

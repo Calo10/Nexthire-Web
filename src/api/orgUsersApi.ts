@@ -79,7 +79,16 @@ function normalizeOrgUsersResponse(result: unknown): OrgUser[] {
 
 export const orgUsersApi = {
   getMe: async (): Promise<{ displayName: string | null; roles: OrgUserRole[] }> => {
-    const result = await apiClient.get<unknown>('/org/users/me', true);
+    let result: unknown;
+    try {
+      result = await apiClient.get<unknown>('/org/users/me', true);
+    } catch (err) {
+      // A signed-in member of an organization that never entered NextHire has no NextHire profile (403 nexthire_membership_required).
+      // That is a state, not a failure: no roles, nothing granted.
+      const e = err as { status?: number; details?: { code?: string } };
+      if (e?.status === 403 && e.details?.code === 'nexthire_membership_required') return { displayName: null, roles: [] };
+      throw err;
+    }
     const raw = result && typeof result === 'object' ? (result as Record<string, unknown>) : {};
     const displayName = String(raw.displayName ?? raw.DisplayName ?? '').trim();
     const user = normalizeOrgUser(result);
