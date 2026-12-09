@@ -309,7 +309,7 @@ export default function OrganizationBrandingSection() {
                 ref={fileInputRef}
                 type="file"
                 accept={['image/png', 'image/jpeg', 'image/webp'].join(',')}
-                className="block text-sm text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary hover:file:bg-primary/15"
+                className="block w-full max-w-full min-w-0 text-sm text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary hover:file:bg-primary/15"
                 onChange={(e) => void handleLogoChange(e.target.files?.[0] || null)}
               />
               <p className="text-xs text-gray-500">{t('settings.branding.logoHint')}</p>
