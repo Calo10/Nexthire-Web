@@ -5426,6 +5426,7 @@
       "promoPermanent": "Discounted price {{amount}} for the whole agreement.",
       "promoUntil_one": "Promotional price {{amount}} until {{date}} ({{count}} cycle left), then {{after}}.",
       "promoUntil_other": "Promotional price {{amount}} until {{date}} ({{count}} cycles left), then {{after}}.",
+      "promoUntilPending": "Promotional price {{amount}} for your first billing periods (until about {{date}} if you pay today), then {{after}}.",
       "lineItems": "Line items",
       "item": "Item",
       "quantity": "Qty",
