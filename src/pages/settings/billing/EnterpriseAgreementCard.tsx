@@ -68,7 +68,13 @@ export default function EnterpriseAgreementCard({ agreement }: { agreement: Agre
             <Badge tone="green">{t(`billing.enterprise.promoStatus.${promo.status}`, { defaultValue: promo.status })}</Badge>{' '}
             {promo.permanent
               ? t('billing.enterprise.promoPermanent', { amount: formatMoney(promo.promotionalTotalMinor, cur, locale) })
-              : t('billing.enterprise.promoUntil', {
+              : pending
+                ? t('billing.enterprise.promoUntilPending', {
+                    amount: formatMoney(promo.promotionalTotalMinor, cur, locale),
+                    after: formatMoney(promo.postPromotionTotalMinor, cur, locale),
+                    date: formatDate(promo.endsAt, locale),
+                  })
+                : t('billing.enterprise.promoUntil', {
                   amount: formatMoney(promo.promotionalTotalMinor, cur, locale),
                   after: formatMoney(promo.postPromotionTotalMinor, cur, locale),
                   date: formatDate(promo.endsAt, locale),

@@ -5426,6 +5426,7 @@
       "promoPermanent": "Precio con descuento {{amount}} durante todo el contrato.",
       "promoUntil_one": "Precio promocional {{amount}} hasta el {{date}} (queda {{count}} ciclo), luego {{after}}.",
       "promoUntil_other": "Precio promocional {{amount}} hasta el {{date}} (quedan {{count}} ciclos), luego {{after}}.",
+      "promoUntilPending": "Precio promocional {{amount}} durante tus primeros periodos de facturación (hasta aproximadamente el {{date}} si pagas hoy), luego {{after}}.",
       "lineItems": "Conceptos",
       "item": "Concepto",
       "quantity": "Cant.",
