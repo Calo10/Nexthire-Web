@@ -5438,7 +5438,13 @@
         "price_change": "Cambio de precio programado"
       },
       "negotiated": "Beneficios negociados",
-      "contactManager": "Para cambiar tu contrato, contacta a tu ejecutivo de cuenta."
+      "contactManager": "Para cambiar tu contrato, contacta a tu ejecutivo de cuenta.",
+      "upcomingEstimated": "Próximos cambios (estimados como si pagaras hoy)",
+      "datesNote": "Las fechas del contrato son informativas. Los pagos siguen el ciclo de facturación de tu suscripción.",
+      "datesNotePending": "Las fechas del contrato son informativas. Tu primer pago se cobra al completar el pago y tu ciclo de facturación comienza en ese momento; la fecha de inicio del contrato no lo retrasa.",
+      "activateHelp": "Revisa las condiciones anteriores. Al activar pasas a una página de pago segura donde registras tu tarjeta y confirmas la suscripción. Las condiciones no se pueden cambiar aquí.",
+      "activate": "Activar suscripción Enterprise",
+      "activateByManager": "Tu ejecutivo de cuenta te enviará las instrucciones de activación."
     },
     "return": {
       "continue": "Continuar",
