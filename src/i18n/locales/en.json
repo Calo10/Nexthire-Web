@@ -5438,7 +5438,12 @@
         "price_change": "Scheduled price change"
       },
       "negotiated": "Negotiated entitlements",
-      "contactManager": "To change your agreement, contact your account manager."
+      "contactManager": "To change your agreement, contact your account manager.",
+      "datesNote": "Contract dates are informational. Payments follow your subscription billing cycle.",
+      "datesNotePending": "Contract dates are informational. Your first payment is charged when you complete the checkout, and your billing cycle starts then; the contract start date does not delay it.",
+      "activateHelp": "Review the terms above. Activating takes you to a secure payment page where you register your card and confirm the subscription. Terms cannot be changed here.",
+      "activate": "Activate Enterprise Subscription",
+      "activateByManager": "Your account manager will send you the activation instructions."
     },
     "return": {
       "continue": "Continue",

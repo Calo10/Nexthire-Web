@@ -49,12 +49,12 @@ export default function BillingOverviewPage() {
   }, [loadUsage]);
 
   useEffect(() => {
-    if (!canManageBilling || !account?.subscription) return;
+    if (!canManageBilling) return;
     billingApi
       .getAgreement()
       .then((r) => setAgreement(r.agreement))
       .catch(() => setAgreement(null));
-  }, [canManageBilling, account?.subscription]);
+  }, [canManageBilling, account?.subscription?.status]);
 
   const runAction = async () => {
     if (!confirm || busy) return;

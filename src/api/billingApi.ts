@@ -256,6 +256,9 @@ export interface AgreementView {
   };
   transitions: { at: string; kind: string; totalAfterMinor: number }[];
   negotiatedEntitlements: { featureKey: string; valueJson: string }[];
+  effectiveEntitlements?: { featureKey: string; valueJson: string; negotiated: boolean }[];
+  activation?: { pending: boolean; canActivate: boolean };
+  billingDates?: { firstChargeOn: string; billingCycleStartsAt: string | null; contractDatesAreInformational: boolean };
 }
 
 export interface OrgAddon {
@@ -317,5 +320,6 @@ export const billingApi = {
     apiClient.post<RedirectResult>('/billing/checkout/subscription', { planKey, interval }),
   startAddonCheckout: (addonCode: string, quantity: number) =>
     apiClient.post<RedirectResult>('/billing/checkout/addon', { addonCode, quantity }),
+  startAgreementCheckout: () => apiClient.post<RedirectResult>('/billing/agreement/checkout'),
   openPortal: () => apiClient.post<RedirectResult>('/billing/portal'),
 };

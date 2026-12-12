@@ -1,4 +1,9 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Button from '../../../components/Button';
+import { billingApi } from '../../../api/billingApi';
+import { parseBillingError, type BillingErrorInfo } from '../../../lib/billing';
+import BillingErrorNotice from '../../../components/billing/BillingErrorNotice';
 import Badge from '../../../components/ui/Badge';
 import { Field, SectionCard } from '../../../components/billing/BillingBits';
 import type { AgreementView } from '../../../api/billingApi';
@@ -21,6 +26,21 @@ export default function EnterpriseAgreementCard({ agreement }: { agreement: Agre
   const locale = i18n.language;
   const cur = agreement.agreement.currency;
   const promo = agreement.promotion;
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<BillingErrorInfo | null>(null);
+  const pending = agreement.activation?.pending === true;
+  const activate = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const { url } = await billingApi.startAgreementCheckout();
+      window.location.assign(url);
+    } catch (e) {
+      setError(parseBillingError(e));
+      setBusy(false);
+    }
+  };
   const interval = t(`billing.interval.short_${agreement.agreement.interval}`, { defaultValue: agreement.agreement.interval });
 
   return (
@@ -114,6 +134,24 @@ export default function EnterpriseAgreementCard({ agreement }: { agreement: Agre
               })}
             </ul>
           </>
+        ) : null}
+
+        <p className="mt-4 text-xs text-gray-500" data-testid="billing-enterprise-dates-note">
+          {t(pending ? 'billing.enterprise.datesNotePending' : 'billing.enterprise.datesNote')}
+        </p>
+
+        {pending ? (
+          <div className="mt-6 rounded-lg border border-primary/30 bg-primary/5 p-4" data-testid="billing-enterprise-activate">
+            {error ? <BillingErrorNotice error={error} onRetry={() => setError(null)} /> : null}
+            <p className="mb-3 text-sm text-gray-700">{t('billing.enterprise.activateHelp')}</p>
+            {agreement.activation?.canActivate ? (
+              <Button onClick={() => void activate()} disabled={busy}>
+                {t('billing.enterprise.activate')}
+              </Button>
+            ) : (
+              <p className="text-sm text-gray-600">{t('billing.enterprise.activateByManager')}</p>
+            )}
+          </div>
         ) : null}
 
         <p className="mt-6 text-sm text-gray-600">{t('billing.enterprise.contactManager')}</p>
