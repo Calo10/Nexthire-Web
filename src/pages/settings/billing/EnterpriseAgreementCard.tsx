@@ -103,7 +103,7 @@ export default function EnterpriseAgreementCard({ agreement }: { agreement: Agre
 
         {agreement.transitions.length > 0 ? (
           <>
-            <h4 className="mt-6 text-sm font-semibold text-dark-text">{t('billing.enterprise.upcoming')}</h4>
+            <h4 className="mt-6 text-sm font-semibold text-dark-text">{t(pending ? 'billing.enterprise.upcomingEstimated' : 'billing.enterprise.upcoming')}</h4>
             <ul className="mt-2 space-y-1 text-sm text-gray-700" data-testid="billing-enterprise-transitions">
               {agreement.transitions.map((tr, idx) => (
                 <li key={`${tr.at}-${idx}`}>

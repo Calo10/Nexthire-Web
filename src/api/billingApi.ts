@@ -244,7 +244,7 @@ export interface AgreementView {
     status: string;
   }[];
   priceChanges: { effectiveAt: string; appliesAt: string | null; status: string; items: { description: string; unitAmountMinor: number; quantity: number }[] }[];
-  current: { cycle: number | null; periodStartsAt: string | null; periodEndsAt: string | null; subtotalMinor: number; discountMinor: number; totalMinor: number };
+  current: { cycle: number | null; periodStartsAt: string | null; periodEndsAt: string | null; subtotalMinor: number; discountMinor: number; totalMinor: number; projected?: boolean };
   promotion: {
     status: 'none' | 'pending_activation' | 'active' | 'scheduled' | 'ended' | string;
     startsAt: string | null;
